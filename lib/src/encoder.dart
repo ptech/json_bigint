@@ -81,25 +81,25 @@ String _encodeComposite(List<String> valsEnc, String dL, String dR, int level,
     EncoderSettings settings) {
   if (valsEnc.isEmpty) return "$dL$dR";
 
-  var finalStr = dL;
+  final buffer = StringBuffer(dL);
   int totalChars = valsEnc.fold(0, (prevVal, str) => prevVal + str.length);
   bool doIndent = settings.indent != "" && //indent enabled
       (settings.singleLineLimit == null || //has no single line limit
           totalChars > settings.singleLineLimit!); //limit isnt't exceeded
 
   for (int index = 0; index < valsEnc.length; index += 1) {
-    if (doIndent) finalStr += "\n${settings.indent * level}";
-    finalStr += valsEnc[index];
+    if (doIndent) buffer.write("\n${settings.indent * level}");
+    buffer.write(valsEnc[index]);
     if (index != valsEnc.length - 1) {
       //not last item
-      finalStr += ",";
+      buffer.write(",");
     } else if (doIndent) {
       //last item with indent
-      finalStr += "\n${settings.indent * (level - 1)}$dR";
+      buffer.write("\n${settings.indent * (level - 1)}$dR");
     } else {
       //last item w/o indent
-      finalStr += dR;
+      buffer.write(dR);
     }
   }
-  return finalStr;
+  return buffer.toString();
 }
